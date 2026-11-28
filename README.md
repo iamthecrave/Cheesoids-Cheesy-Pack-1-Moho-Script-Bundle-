@@ -49,13 +49,6 @@ Juggling lots of scripts? **[Moho Power Launcher](https://github.com/iamthecrave
 |---|---|---|
 | **Preview Frame Plus** 4.2 | Saves one frame as a transparent PNG using Moho's own render. Pick the frame, folder and name in one small window, with autonumbering or overwrite. | `chz_render_frame_png_4.2.zip` |
 
-## Put them all in one Tools-panel group
-
-Moho puts newly installed tools wherever it likes. To gather the pack into its own group:
-
-1. Open Moho's Preferences (**Edit > Preferences** on Windows) and go to **Tool Layout**.
-2. Add a group named **Cheesy Pack**.
-3. Move the pack's tools into it, then close Preferences.
 
 ## Good to know
 
