@@ -6,7 +6,7 @@ Version 1.1. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 ## What it does
 
-Puts the selected layer(s) inside a new bone layer, at the same place in the stack, ready for Add Bone.
+Puts the selected layers inside a new bone layer in one click.
 
 ## Good to know
 

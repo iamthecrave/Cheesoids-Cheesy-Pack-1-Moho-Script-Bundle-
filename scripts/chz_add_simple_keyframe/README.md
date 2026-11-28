@@ -6,7 +6,7 @@ Version 1.1. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 ## What it does
 
-One click keys Position, Scale and Rotation of the selected layer(s) at the current frame, holding their present values.
+Keys position, scale and rotation of the selected layers at the current frame.
 
 ## Good to know
 

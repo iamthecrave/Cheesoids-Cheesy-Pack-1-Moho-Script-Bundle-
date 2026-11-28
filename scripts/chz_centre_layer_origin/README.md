@@ -6,7 +6,7 @@ Version 1.2. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 ## What it does
 
-Moves a layer's origin (pivot) to the centre of its artwork, or of the selected points, without moving the artwork.
+Moves a layer's origin to the centre of its artwork or of the selected points.
 
 ## Good to know
 

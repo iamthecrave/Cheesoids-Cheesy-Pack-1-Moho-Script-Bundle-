@@ -6,7 +6,7 @@ Version 3.7. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 ## What it does
 
-Renders one frame as a PNG (with transparency). A small window lets you pick the frame with a slider (the playhead follows), the folder and the name.
+Renders one frame as a transparent PNG. Pick the frame, folder, name and render options in one small window.
 
 ## Good to know
 

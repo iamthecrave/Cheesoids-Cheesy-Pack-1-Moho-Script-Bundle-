@@ -6,7 +6,7 @@ Version 1.2. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 ## What it does
 
-Deletes every keyframe at the current frame on the selected layer(s): transform, bones, points, shapes, effects, switch.
+Deletes every keyframe at the current frame on the selected layers.
 
 ## Good to know
 

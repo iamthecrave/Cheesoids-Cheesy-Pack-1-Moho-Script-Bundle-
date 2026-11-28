@@ -6,7 +6,7 @@ Version 1.1. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 ## What it does
 
-Sets the selected bones (or all bones, if none are selected) to strength 0. Click again to set them back.
+Sets the selected bones (or all bones) to strength 0; click again to restore them.
 
 ## Good to know
 

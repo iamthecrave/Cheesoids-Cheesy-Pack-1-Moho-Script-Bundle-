@@ -22,15 +22,15 @@ Juggling lots of scripts? **[Moho Power Launcher](https://github.com/iamthecrave
 
 | Tool | What it does | Zip |
 |---|---|---|
-| **Hide & Reveal** 2.0 | One tool with picture buttons that hide selected (or reveal all) shapes, points and bones, plus shy bones on/off. Can also float as a small panel that stays put when you change tools. | `chz_hide_reveal_2.0.zip` |
-| **Toggle Bone Strength** 1.1 | Sets the selected bones (or all bones, if none are selected) to strength 0. Click again to set them back. | `chz_toggle_bone_strength_1.1.zip` |
-| **Make Bone Layer** 1.1 | Puts the selected layer(s) inside a new bone layer, at the same place in the stack, ready for Add Bone. | `chz_make_bone_layer_1.1.zip` |
-| **Grab Shape** 1.1 | Click any shape on the canvas: its layer becomes the current layer, with that shape selected, ready for the Style panel. | `chz_grab_shape_1.1.zip` |
-| **Centre Layer Origin** 1.2 | Moves a layer's origin (pivot) to the centre of its artwork, or of the selected points, without moving the artwork. | `chz_centre_layer_origin_1.2.zip` |
-| **Delete Keys at Playhead** 1.2 | Deletes every keyframe at the current frame on the selected layer(s): transform, bones, points, shapes, effects, switch. | `chz_delete_keys_at_playhead_1.2.zip` |
-| **Delete All Animation** 1.3 | Deletes every keyframe after frame 0, in every layer and the camera. Actions are kept. | `chz_delete_all_animation_1.3.zip` |
-| **Add Simple Keyframe** 1.1 | One click keys Position, Scale and Rotation of the selected layer(s) at the current frame, holding their present values. | `chz_add_simple_keyframe_1.1.zip` |
-| **Render Frame PNG** 3.7 | Renders one frame as a PNG (with transparency). Pick the frame with a slider, choose the folder and name, and a few render options. | `chz_render_frame_png_3.7.zip` |
+| **Hide & Reveal** 2.0 | Hide selected shapes, points and bones, or reveal them all, with one click. Also toggles shy bones, and can float as a panel that stays open. | `chz_hide_reveal_2.0.zip` |
+| **Toggle Bone Strength** 1.1 | Sets the selected bones (or all bones) to strength 0; click again to restore them. | `chz_toggle_bone_strength_1.1.zip` |
+| **Make Bone Layer** 1.1 | Puts the selected layers inside a new bone layer in one click. | `chz_make_bone_layer_1.1.zip` |
+| **Grab Shape** 1.1 | Click a shape on the canvas to jump to its layer with that shape selected. | `chz_grab_shape_1.1.zip` |
+| **Centre Layer Origin** 1.2 | Moves a layer's origin to the centre of its artwork or of the selected points. | `chz_centre_layer_origin_1.2.zip` |
+| **Delete Keys at Playhead** 1.2 | Deletes every keyframe at the current frame on the selected layers. | `chz_delete_keys_at_playhead_1.2.zip` |
+| **Delete All Animation** 1.3 | Deletes every keyframe after frame 0 in the whole document, camera included. | `chz_delete_all_animation_1.3.zip` |
+| **Add Simple Keyframe** 1.1 | Keys position, scale and rotation of the selected layers at the current frame. | `chz_add_simple_keyframe_1.1.zip` |
+| **Render Frame PNG** 3.7 | Renders one frame as a transparent PNG. Pick the frame, folder, name and render options in one small window. | `chz_render_frame_png_3.7.zip` |
 
 ## Put them all in one Tools-panel group
 

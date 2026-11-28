@@ -6,12 +6,7 @@ Version 2.0. A Moho Pro Tools-panel tool by Cheesoid (Doug Craven using Anthropi
 
 ## What it does
 
-One Tools-panel tool that hides and shows parts of your drawing and rig. Pick it, and the bar at the top shows picture buttons (hover for a tooltip):
-
-- **Plain picture** (shapes, points, bones): reveals everything of that kind.
-- **Picture with a red slash:** hides what's selected.
-- **Dashed bone:** hides your shy bones, or shows them again.
-- **Show floating tools:** the same buttons in a small panel that stays on screen when you pick another tool. Also under **Scripts > Cheesoid > Hide & Reveal**.
+Hide selected shapes, points and bones, or reveal them all, with one click. Also toggles shy bones, and can float as a panel that stays open.
 
 ## Good to know
 

@@ -6,7 +6,7 @@ Version 1.1. A Moho Pro Tools-panel tool by Cheesoid (Doug Craven using Anthropi
 
 ## What it does
 
-Click any shape on the canvas: its layer becomes the current layer, with that shape selected, ready for the Style panel.
+Click a shape on the canvas to jump to its layer with that shape selected.
 
 ## Good to know
 

@@ -6,7 +6,7 @@ Version 1.3. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 ## What it does
 
-Deletes every keyframe after frame 0, in every layer and the camera. Actions are kept.
+Deletes every keyframe after frame 0 in the whole document, camera included.
 
 ## Good to know
 
