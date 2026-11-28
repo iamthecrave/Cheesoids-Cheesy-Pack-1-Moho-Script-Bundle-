@@ -17,17 +17,17 @@ Each tool is its own zip, with its own short README and licence inside.
 
 ## The tools
 
-| Tool | What it does | Shortcut for | Zip |
-|---|---|---|---|
-| **Hide & Reveal** 2.0 | One tool with picture buttons that hide selected (or reveal all) shapes, points and bones, plus shy bones on/off. Can also float as a small panel that stays put when you change tools. | Moho's Draw > Hide Selected Shape / Show All Shapes, Draw > Hide / Show points, Bone > Hide / Show, and Show/Hide Shy Bones. | `chz_hide_reveal_2.0.zip` |
-| **Toggle Bone Strength** 1.1 | Sets the selected bones (or all bones, if none are selected) to strength 0. Click again to set them back. | Moho's Bone Strength tool: select bones, type 0. | `chz_toggle_bone_strength_1.1.zip` |
-| **Make Bone Layer** 1.1 | Puts the selected layer(s) inside a new bone layer, at the same place in the stack, ready for Add Bone. | Moho's right-click > Group with Selection, then Convert to Bone. | `chz_make_bone_layer_1.1.zip` |
-| **Grab Shape** 1.1 | Click any shape on the canvas: its layer becomes the current layer, with that shape selected, ready for the Style panel. | Moho's Alt+right-click (pick the layer), then a click with Select Shape. | `chz_grab_shape_1.1.zip` |
-| **Centre Layer Origin** 1.2 | Moves a layer's origin (pivot) to the centre of its artwork, or of the selected points, without moving the artwork. | Moho's Set Origin tool, placed by eye. | `chz_centre_layer_origin_1.2.zip` |
-| **Delete Keys at Playhead** 1.2 | Deletes every keyframe at the current frame on the selected layer(s): transform, bones, points, shapes, effects, switch. | Selecting each key at that frame on the timeline and deleting it. | `chz_delete_keys_at_playhead_1.2.zip` |
-| **Delete All Animation** 1.3 | Deletes every keyframe after frame 0, in every layer and the camera. Actions are kept. | Moho's Animation > Delete Animation > All Animation > From Document. | `chz_delete_all_animation_1.3.zip` |
-| **Add Simple Keyframe** 1.1 | One click keys Position, Scale and Rotation of the selected layer(s) at the current frame, holding their present values. | Keying each channel by hand on the timeline. | `chz_add_simple_keyframe_1.1.zip` |
-| **Render Frame PNG** 3.7 | Renders one frame as a PNG (with transparency). Pick the frame with a slider, choose the folder and name, and a few render options. | Moho's File > Export Animation with Start and End set to one frame, format PNG. | `chz_render_frame_png_3.7.zip` |
+| Tool | What it does | Zip |
+|---|---|---|
+| **Hide & Reveal** 2.0 | One tool with picture buttons that hide selected (or reveal all) shapes, points and bones, plus shy bones on/off. Can also float as a small panel that stays put when you change tools. | `chz_hide_reveal_2.0.zip` |
+| **Toggle Bone Strength** 1.1 | Sets the selected bones (or all bones, if none are selected) to strength 0. Click again to set them back. | `chz_toggle_bone_strength_1.1.zip` |
+| **Make Bone Layer** 1.1 | Puts the selected layer(s) inside a new bone layer, at the same place in the stack, ready for Add Bone. | `chz_make_bone_layer_1.1.zip` |
+| **Grab Shape** 1.1 | Click any shape on the canvas: its layer becomes the current layer, with that shape selected, ready for the Style panel. | `chz_grab_shape_1.1.zip` |
+| **Centre Layer Origin** 1.2 | Moves a layer's origin (pivot) to the centre of its artwork, or of the selected points, without moving the artwork. | `chz_centre_layer_origin_1.2.zip` |
+| **Delete Keys at Playhead** 1.2 | Deletes every keyframe at the current frame on the selected layer(s): transform, bones, points, shapes, effects, switch. | `chz_delete_keys_at_playhead_1.2.zip` |
+| **Delete All Animation** 1.3 | Deletes every keyframe after frame 0, in every layer and the camera. Actions are kept. | `chz_delete_all_animation_1.3.zip` |
+| **Add Simple Keyframe** 1.1 | One click keys Position, Scale and Rotation of the selected layer(s) at the current frame, holding their present values. | `chz_add_simple_keyframe_1.1.zip` |
+| **Render Frame PNG** 3.7 | Renders one frame as a PNG (with transparency). Pick the frame with a slider, choose the folder and name, and a few render options. | `chz_render_frame_png_3.7.zip` |
 
 ## Put them all in one Tools-panel group
 
