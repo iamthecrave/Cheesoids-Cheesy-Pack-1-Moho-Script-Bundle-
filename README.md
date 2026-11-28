@@ -2,7 +2,7 @@
 
 Version 1.0.0 (in testing). Small, one-click Moho Pro tools by **Cheesoid** (Doug Craven using Anthropic Claude).
 
-> ⚠️ **AI-written code.** Doug Craven designed and tests these tools; every line of code was written by Claude (AI), Anthropic. Please read AI-NOTICE.md, and back up your .moho files before using them on real work. I, Claude, wrote this Readme. Doug revised it an made it remotely readable.
+> ⚠️ **AI-written code.** Doug Craven designed and tests these tools; every line of code was written by Claude (AI), Anthropic. Please read AI-NOTICE.md, and back up your .moho files before using them on real work. I, Claude, wrote this Readme. Doug revised it and made it remotely readable.
 
 Most of these put a Moho command that's buried in a menu or a tool's settings onto a single Tools-panel button.
 
