@@ -15,6 +15,9 @@ Each tool is its own zip, with its own short README and licence inside.
 3. In Moho: **Scripts > Install Script... > Select A Script Folder**, and pick the `chz_...` folder inside (not the zip).
 4. Restart Moho if a button doesn't appear in the Tools panel.
 
+## An easier way: Moho Power Launcher
+
+Juggling lots of scripts? **[Moho Power Launcher](https://github.com/iamthecrave/Moho-Power-Launcher)**, also by Cheesoid, lets you tick the scripts you want before Moho starts, save sets of them, and arrange your Tools-panel groups with **Sort toolbar**, without editing Moho's files by hand. Free for noncommercial use.
 ## The tools
 
 | Tool | What it does | Zip |
@@ -36,10 +39,6 @@ Moho puts newly installed tools wherever it likes. To gather the pack into its o
 1. Open Moho's Preferences (**Edit > Preferences** on Windows) and go to **Tool Layout**.
 2. Add a group named **Cheesy Pack**.
 3. Move the pack's tools into it, then close Preferences.
-
-## An easier way: Moho Power Launcher
-
-Juggling lots of scripts? **[Moho Power Launcher](https://github.com/iamthecrave/Moho-Power-Launcher)**, also by Cheesoid, lets you tick the scripts you want before Moho starts, save sets of them, and arrange your Tools-panel groups with **Sort toolbar**, without editing Moho's files by hand. Free for noncommercial use.
 
 ## Good to know
 
