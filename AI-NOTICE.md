@@ -17,6 +17,8 @@ This is sometimes called *vibe coding*. Doug designed the tool, decided what it 
 - **Code:** Claude (AI), Anthropic
 - Released together as **Cheesoid** (Doug Craven using Anthropic Claude).
 
+The README was written by Claude and edited by Doug.
+
 ## Licence
 
 PolyForm Noncommercial 1.0.0: use it, change it or share it for any noncommercial purpose. Selling it, or using it in a paid product or service, is not allowed. See [LICENSE](LICENSE).
