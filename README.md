@@ -20,16 +20,33 @@ Each tool is its own zip, with its own short README and licence inside.
 Juggling lots of scripts? **[Moho Power Launcher](https://github.com/iamthecrave/Moho-Power-Launcher)**, also by Cheesoid, lets you tick the scripts you want before Moho starts, save sets of them, and arrange your Tools-panel groups with **Sort toolbar**, without editing Moho's files by hand. Free for noncommercial use.
 ## The tools
 
+### Draw / Shape
+
 | Tool | What it does | Zip |
 |---|---|---|
-| **Hide & Reveal** 2.0 | Hide selected shapes, points and bones, or reveal them all, with one click. Also toggles shy bones, and can float as a panel that stays open. | `chz_hide_reveal_2.0.zip` |
-| **Toggle Bone Strength** 1.1 | Sets the selected bones (or all bones) to strength 0; click again to restore them. | `chz_toggle_bone_strength_1.1.zip` |
-| **Make Bone Layer** 1.1 | Puts the selected layers inside a new bone layer in one click. | `chz_make_bone_layer_1.1.zip` |
 | **Grab Shape** 1.1 | Click a shape on the canvas to jump to its layer with that shape selected. | `chz_grab_shape_1.1.zip` |
-| **Centre Layer Origin** 1.2 | Moves a layer's origin to the centre of its artwork or of the selected points. | `chz_centre_layer_origin_1.2.zip` |
+| **Hide & Reveal** 2.0 | Hide selected shapes, points and bones, or reveal them all, with one click. Also toggles shy bones, and can float as a panel that stays open. | `chz_hide_reveal_2.0.zip` |
+
+### Animate
+
+| Tool | What it does | Zip |
+|---|---|---|
+| **Add Simple Keyframe** 1.1 | Keys position, scale and rotation of the selected layers at the current frame. | `chz_add_simple_keyframe_1.1.zip` |
 | **Delete Keys at Playhead** 1.2 | Deletes every keyframe at the current frame on the selected layers. | `chz_delete_keys_at_playhead_1.2.zip` |
 | **Delete All Animation** 1.3 | Deletes every keyframe after frame 0 in the whole document, camera included. | `chz_delete_all_animation_1.3.zip` |
-| **Add Simple Keyframe** 1.1 | Keys position, scale and rotation of the selected layers at the current frame. | `chz_add_simple_keyframe_1.1.zip` |
+
+### Bones / Layer
+
+| Tool | What it does | Zip |
+|---|---|---|
+| **Make Bone Layer** 1.1 | Puts the selected layers inside a new bone layer in one click. | `chz_make_bone_layer_1.1.zip` |
+| **Toggle Bone Strength** 1.1 | Sets the selected bones (or all bones) to strength 0; click again to restore them. | `chz_toggle_bone_strength_1.1.zip` |
+| **Centre Layer Origin** 1.2 | Moves a layer's origin to the centre of its artwork or of the selected points. | `chz_centre_layer_origin_1.2.zip` |
+
+### Render
+
+| Tool | What it does | Zip |
+|---|---|---|
 | **Preview Frame Plus** 4.2 | Saves one frame as a transparent PNG using Moho's own render. Pick the frame, folder and name in one small window, with autonumbering or overwrite. | `chz_render_frame_png_4.2.zip` |
 
 ## Put them all in one Tools-panel group
