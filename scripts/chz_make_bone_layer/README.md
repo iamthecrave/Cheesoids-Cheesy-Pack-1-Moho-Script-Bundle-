@@ -8,8 +8,6 @@ Version 1.1. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 Puts the selected layer(s) inside a new bone layer, at the same place in the stack, ready for Add Bone.
 
-**Shortcut for:** Moho's right-click > Group with Selection, then Convert to Bone.
-
 ## Good to know
 
 - Selected layers in a different group from the active layer are left out, and it tells you which.

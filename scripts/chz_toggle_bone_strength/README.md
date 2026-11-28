@@ -8,8 +8,6 @@ Version 1.1. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 Sets the selected bones (or all bones, if none are selected) to strength 0. Click again to set them back.
 
-**Shortcut for:** Moho's Bone Strength tool: select bones, type 0.
-
 ## Good to know
 
 - Toggling back sets strength **1.0**, not each bone's original strength.

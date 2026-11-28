@@ -8,8 +8,6 @@ Version 1.1. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 One click keys Position, Scale and Rotation of the selected layer(s) at the current frame, holding their present values.
 
-**Shortcut for:** Moho's Transform Layer tool: nudge each channel and back, or right-click > Add keyframe, channel by channel.
-
 ## Good to know
 
 - Layers shifted in time are keyed at their own frame.

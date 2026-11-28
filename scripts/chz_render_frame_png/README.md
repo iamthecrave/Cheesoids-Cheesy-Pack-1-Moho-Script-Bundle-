@@ -8,8 +8,6 @@ Version 3.7. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 Renders one frame as a PNG (with transparency). A small window lets you pick the frame with a slider (the playhead follows), the folder and the name.
 
-**Shortcut for:** Moho's File > Export Animation with Start and End set to one frame, format Image Sequence, PNG.
-
 ## Good to know
 
 - Render options: antialiased edges, extra-smooth, half dimensions, shape and layer effects, do not premultiply.

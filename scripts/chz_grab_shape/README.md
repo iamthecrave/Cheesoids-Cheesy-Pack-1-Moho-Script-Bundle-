@@ -8,8 +8,6 @@ Version 1.1. A Moho Pro Tools-panel tool by Cheesoid (Doug Craven using Anthropi
 
 Click any shape on the canvas: its layer becomes the current layer, with that shape selected, ready for the Style panel.
 
-**Shortcut for:** Moho's Alt+right-click (pick the layer), then a click with Select Shape.
-
 ## Good to know
 
 - On the current layer it works exactly like Moho's own Select Shape tool, which it uses.

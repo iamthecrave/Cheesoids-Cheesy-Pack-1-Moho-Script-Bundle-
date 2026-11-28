@@ -8,8 +8,6 @@ Version 1.2. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 Moves a layer's origin (pivot) to the centre of its artwork, or of the selected points, without moving the artwork.
 
-**Shortcut for:** Moho's Set Origin tool, placed by eye.
-
 ## Good to know
 
 - Layers with keyed position, rotation or scale stay where they are on every key.

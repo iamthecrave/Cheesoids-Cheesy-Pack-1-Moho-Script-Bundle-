@@ -13,8 +13,6 @@ One Tools-panel tool that hides and shows parts of your drawing and rig. Pick it
 - **Dashed bone:** hides your shy bones, or shows them again.
 - **Show floating tools:** the same buttons in a small panel that stays on screen when you pick another tool. Also under **Scripts > Cheesoid > Hide & Reveal**.
 
-**Shortcut for:** Moho's Draw > Hide Selected Shape / Show All Shapes, Draw > Hide / Show points, Bone > Hide / Show, and Show/Hide Shy Bones.
-
 ## Good to know
 
 - Display only: hidden points, shapes and bones still work and render as before.

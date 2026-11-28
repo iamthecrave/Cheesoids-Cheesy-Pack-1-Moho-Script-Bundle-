@@ -8,8 +8,6 @@ Version 1.3. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthro
 
 Deletes every keyframe after frame 0, in every layer and the camera. Actions are kept.
 
-**Shortcut for:** Moho's Animation > Delete Animation > All Animation > From Document.
-
 ## Good to know
 
 - You type **WIPE** to confirm, so it can't happen by accident.
