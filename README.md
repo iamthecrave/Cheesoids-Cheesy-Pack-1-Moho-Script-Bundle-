@@ -10,15 +10,15 @@ Most of these put a Moho command that's buried in a menu or a tool's settings on
 
 Each tool is its own zip, with its own short README and licence inside.
 
-1. Pick the zips you want from the list below.
-2. Unzip each one.
-3. In Moho: **Scripts > Install Script... > Select A Script Folder**, and pick the `chz_...` folder inside (not the zip).
-4. Restart Moho if a button doesn't appear in the Tools panel.
+1. Unzip the master zip file.
+2. In Moho: **Scripts > Install Script... > Select A Script Folder**, and pick the `chz_...` folder inside (not the zip).
+3. Restart Moho if a button doesn't appear in the Tools panel.
 
 ## An easier way: Moho Power Launcher
 
 Juggling lots of scripts? **[Moho Power Launcher](https://github.com/iamthecrave/Moho-Power-Launcher)**, also by Cheesoid, lets you tick the scripts you want before Moho starts, save sets of them, and arrange your Tools-panel groups with **Sort toolbar**, without editing Moho's files by hand. Free for noncommercial use.
-## The tools
+
+# The TOOLS
 
 ### Draw / Shape
 
