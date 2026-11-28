@@ -30,7 +30,7 @@ Juggling lots of scripts? **[Moho Power Launcher](https://github.com/iamthecrave
 | **Delete Keys at Playhead** 1.2 | Deletes every keyframe at the current frame on the selected layers. | `chz_delete_keys_at_playhead_1.2.zip` |
 | **Delete All Animation** 1.3 | Deletes every keyframe after frame 0 in the whole document, camera included. | `chz_delete_all_animation_1.3.zip` |
 | **Add Simple Keyframe** 1.1 | Keys position, scale and rotation of the selected layers at the current frame. | `chz_add_simple_keyframe_1.1.zip` |
-| **Render Frame PNG** 3.7 | Renders one frame as a transparent PNG. Pick the frame, folder, name and render options in one small window. | `chz_render_frame_png_3.7.zip` |
+| **Preview Frame Plus** 4.2 | Saves one frame as a transparent PNG using Moho's own render. Pick the frame, folder and name in one small window, with autonumbering or overwrite. | `chz_render_frame_png_4.2.zip` |
 
 ## Put them all in one Tools-panel group
 

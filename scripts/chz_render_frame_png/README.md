@@ -1,18 +1,19 @@
-# Render Frame PNG (AI)
+# Preview Frame Plus (AI)
 
-Version 3.7. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthropic Claude).
+Version 4.2. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthropic Claude).
 
 > ⚠️ **AI-written code.** Doug Craven designed and tests it; every line of code was written by Claude (AI), Anthropic. Back up your .moho files before using it on real work.
 
 ## What it does
 
-Renders one frame as a transparent PNG. Pick the frame, folder, name and render options in one small window.
+Saves one frame as a transparent PNG using Moho's own render. Pick the frame, folder and name in one small window, with autonumbering or overwrite.
 
 ## Good to know
 
-- Render options: antialiased edges, extra-smooth, half dimensions, shape and layer effects, do not premultiply.
-- Autonumber (adds _1, _2 ...) or Overwrite; with both off it asks before replacing a file.
-- With extra-smooth, half size and do-not-premultiply off it renders inside Moho without saving your file. Otherwise it saves your file and uses Moho's command-line renderer; a black window flashes briefly (Windows only).
+- Your .moho file is never saved or changed.
+- Moho's render window shows briefly while it renders.
+- A "Show in folder" button appears when it's done.
+- Windows only.
 
 ## Install
 

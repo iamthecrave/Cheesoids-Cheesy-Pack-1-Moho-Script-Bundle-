@@ -1,5 +1,5 @@
 -- **************************************************
--- Render Frame PNG (AI)  (Moho Tools-panel button)
+-- Preview Frame Plus (AI)  (Moho Tools-panel button; was Render Frame PNG)
 -- Renders one frame as a PNG (with transparency) using Moho's own render call,
 -- moho:FileRender: a clean final render, no bones or guides.
 -- The window, laid out like Moho's Export Animation but with only these:
@@ -20,6 +20,12 @@
 --       (project folder or your own), Name kept between renders with _1, _2 ...
 -- v3.1 (27 Nov 2026): renders with Moho's own moho:FileRender instead of the command-line
 --       renderer: no saving your file first, no black window, no looking for Moho.exe.
+-- v4.2 (27 Nov 2026): Autonumber shows the numbered name in the Name box (Doug).
+-- v4.1 (27 Nov 2026): renamed Preview Frame Plus (Doug): Moho's Preview of one frame, saved as a PNG,
+--       with frame picking, folder, remembered name and autonumbering. File names unchanged.
+-- v4.0 (27 Nov 2026, Doug: "as seamless as possible", per the directives): always Moho's own
+--       render (its render screen; your file is never saved; no black window). Render options
+--       removed: only the command-line renderer could apply them. 3.9: numbering fix; 3.8: layout.
 -- v3.7 (27 Nov 2026): less space inside the boxes; rocket logo left of the Frame slider,
 --       that row centred.
 -- v3.6 (27 Nov 2026): thin box around Render options and Destination, as in Export Animation.
@@ -39,9 +45,9 @@
 ScriptName = "CHZ_RenderFramePNG"
 CHZ_RenderFramePNG = {}
 local T = CHZ_RenderFramePNG
-function T:Name()        return "CHZ Render Frame PNG (AI)" end
-function T:Version()     return "3.7" end
-function T:UILabel()     return "Render Frame PNG (AI) v" .. T:Version() end
+function T:Name()        return "CHZ Preview Frame Plus (AI)" end
+function T:Version()     return "4.2" end
+function T:UILabel()     return "Preview Frame Plus (AI) v" .. T:Version() end
 function T:Creator()     return "Cheesoid (Doug Craven using Anthropic Claude)" end
 function T:Description() return "Render one frame as a PNG" end
 function T:ColorizeIcon() return true end
@@ -117,7 +123,7 @@ function ExeDlg:new()
 	local d = LM.GUI.SimpleDialog("Where is Moho.exe?", ExeDlg)
 	local l = d:GetLayout()
 	l:PushV(LM.GUI.ALIGN_LEFT)
-		l:AddChild(LM.GUI.StaticText("Render Frame PNG uses Moho's own renderer, Moho.exe,"), LM.GUI.ALIGN_LEFT)
+		l:AddChild(LM.GUI.StaticText("Preview Frame Plus uses Moho's own renderer, Moho.exe,"), LM.GUI.ALIGN_LEFT)
 		l:AddChild(LM.GUI.StaticText("but couldn't find it. Paste its full path (asked only once):"), LM.GUI.ALIGN_LEFT)
 		d.path = LM.GUI.TextControl(420, "", 0, LM.GUI.FIELD_TEXT)
 		l:AddChild(d.path, LM.GUI.ALIGN_LEFT)
@@ -140,9 +146,17 @@ local function freePath(folder, name)
 end
 
 -- where this render goes: autonumber finds a free name; otherwise the name itself
+-- 4.2 (Doug, 27 Nov): with Autonumber on, the Name box itself shows the numbered name that will be
+-- saved (behold, behold_1, behold_2 ...), so what you see is what you get
+local function stripNum(name) return (name:gsub("_%d+$", "")) end
+local function nextFree(folder, base)
+	local p = freePath(folder, base)
+	return (p:match("([^\\/]+)%.png$")) or base
+end
 local function outPath(folder, name, autonum)
-	if autonum then return freePath(folder, name) end
-	return folder .. "\\" .. name .. ".png"
+	local p = folder .. "\\" .. name .. ".png"
+	if autonum and exists(p) then return freePath(folder, stripNum(name)) end
+	return p
 end
 
 -- --------------------------------------------------------------- the window
@@ -163,14 +177,18 @@ local function line(l, vertical)
 end
 -- a section like Export Animation's: title, then a thin box around the contents.
 -- Moho scripts have no group box, so the box is four lines; the title sits just above it.
+-- 3.8 (Doug, 27 Nov): each box fills the dialog's width, so its four lines meet at the corners and
+-- the margins match left and right; what's inside sits in the middle. The title sits a little lower,
+-- nearer its box.
 local function boxOpen(l, title)
+	l:AddPadding(6)
 	l:AddChild(LM.GUI.StaticText(title), LM.GUI.ALIGN_LEFT)
-	l:PushV(LM.GUI.ALIGN_LEFT)
+	l:PushV(LM.GUI.ALIGN_FILL)
 	line(l, false)
-	l:PushH(LM.GUI.ALIGN_LEFT)
+	l:PushH(LM.GUI.ALIGN_FILL)
 	line(l, true)
 	l:AddPadding(10)
-	l:PushV(LM.GUI.ALIGN_LEFT)
+	l:PushV(LM.GUI.ALIGN_CENTER)
 end
 local function boxClose(l)
 	l:Pop()
@@ -182,13 +200,16 @@ local function boxClose(l)
 end
 
 function Dlg:new(moho, lo, hi)
-	local d = LM.GUI.SimpleDialog("Render Frame PNG (AI) v" .. T:Version(), Dlg)
+	local d = LM.GUI.SimpleDialog("Preview Frame Plus (AI) v" .. T:Version(), Dlg)
 	local l = d:GetLayout()
 	d.moho, d.lo, d.hi = moho, lo, hi
-	l:PushV(LM.GUI.ALIGN_LEFT)
-		-- Frame, with the rocket at its left; centred
+	l:PushV(LM.GUI.ALIGN_FILL)
+		-- Frame, with the rocket at its left; centred. 3.8 (Doug): the rocket sits a little lower
 		l:PushH(LM.GUI.ALIGN_CENTER)
-			pcall(function() l:AddChild(LM.GUI.ImageButton("ScriptResources/chz_render_frame_png/rocket", "", false, 0, false), LM.GUI.ALIGN_CENTER) end)
+			l:PushV(LM.GUI.ALIGN_CENTER)
+				l:AddPadding(10)
+				pcall(function() l:AddChild(LM.GUI.ImageButton("ScriptResources/chz_render_frame_png/rocket", "", false, 0, false), LM.GUI.ALIGN_CENTER) end)
+			l:Pop()
 			l:AddPadding(24)
 			l:AddChild(LM.GUI.StaticText("Frame:"), LM.GUI.ALIGN_CENTER)
 			d.slider = LM.GUI.Slider(300, false, false, MSG_SLIDER)
@@ -199,33 +220,12 @@ function Dlg:new(moho, lo, hi)
 			l:AddChild(d.frameBox, LM.GUI.ALIGN_CENTER)
 		l:Pop()
 		l:AddPadding(12)
-		-- Render options
-		boxOpen(l, "Render options")
-		d.boxes = {}
-		l:PushH(LM.GUI.ALIGN_LEFT)
-			l:AddPadding(10)
-			l:PushV(LM.GUI.ALIGN_LEFT)
-			for i = 1, 4 do
-				d.boxes[i] = LM.GUI.CheckBox(T.OPTS[i].label, MSG_OPT)
-				l:AddChild(d.boxes[i], LM.GUI.ALIGN_LEFT)
-			end
-			l:Pop()
-			l:AddPadding(24)
-			l:PushV(LM.GUI.ALIGN_LEFT)
-			for i = 5, #T.OPTS do
-				d.boxes[i] = LM.GUI.CheckBox(T.OPTS[i].label, MSG_OPT)
-				l:AddChild(d.boxes[i], LM.GUI.ALIGN_LEFT)
-			end
-				l:AddPadding(8)
-				l:AddChild(LM.GUI.Button("Reset", MSG_RESET), LM.GUI.ALIGN_LEFT)
-			l:Pop()
-		l:Pop()
-		d.modeText = LM.GUI.DynamicText("", 440)
-		l:AddChild(d.modeText, LM.GUI.ALIGN_LEFT)
-		boxClose(l)
-		l:AddPadding(10)
+		-- 4.0 (Doug, 27 Nov: "as seamless as possible", per the directives): Render options removed.
+		-- They only worked through Moho's command-line renderer, which saved your file and opened a
+		-- black window. Every render now uses Moho's own render: its render screen, file untouched.
 		-- Destination: labels padded so their right ends line up, as in Export Animation
 		boxOpen(l, "Destination")
+		l:PushV(LM.GUI.ALIGN_LEFT)   -- 3.8 (Doug): the Destination rows move together, as one centred block
 		l:PushH(LM.GUI.ALIGN_LEFT)
 			l:AddPadding(17)
 			l:AddChild(LM.GUI.StaticText("Folder:"), LM.GUI.ALIGN_CENTER)
@@ -261,6 +261,7 @@ function Dlg:new(moho, lo, hi)
 			d.saveText = LM.GUI.DynamicText("", 380)
 			l:AddChild(d.saveText, LM.GUI.ALIGN_CENTER)
 		l:Pop()
+		l:Pop()
 		boxClose(l)
 	l:Pop()
 	return d
@@ -268,6 +269,7 @@ end
 
 -- true if any Advanced box differs from what Moho's in-app render gives
 function Dlg:Changed()
+	do return false end   -- 4.0: always Moho's own render (see the window code)
 	for i, o in ipairs(T.OPTS) do if (self.opt[o.key] and true or false) ~= o.plain then return true end end
 	return false
 end
@@ -293,28 +295,30 @@ function Dlg:Refresh()
 		shown = shown .. (self.overwrite and "  (replaces the one there)" or "  (asks before replacing)")
 	end
 	pcall(function() self.saveText:SetValue(shown) end)
-	for i, o in ipairs(T.OPTS) do pcall(function() self.boxes[i]:SetValue(self.opt[o.key]) end) end
-	pcall(function() self.modeText:SetValue(self:Changed()
-		and "OK saves your file, then Moho's renderer runs (a black window flashes briefly)."
-		or  "Renders inside Moho: your file isn't saved.") end)
+end
+
+-- put a name in the box: with Autonumber on, the next free numbered one
+function Dlg:ShowName(base)
+	local shown = self.autonum and nextFree(self:Folder(), stripNum(base)) or base
+	pcall(function() self.nameBox:SetValue(shown) end)
 end
 
 function Dlg:UpdateWidgets()
 	pcall(function() self.slider:SetValue(self.frame) end)
 	pcall(function() self.frameBox:SetValue(self.frame) end)
-	pcall(function() self.nameBox:SetValue(self.startName) end)
+	self:ShowName(self.startName)
 	self:Refresh()
 end
 
 -- move the timeline playhead with the slider (like dragging Moho's own playhead)
 function Dlg:GoTo(f)
 	f = math.max(self.lo, math.min(self.hi, math.floor(tonumber(f) or self.frame)))
-	local wasAuto = (self:Name() == autoName(self.frame))
+	local wasAuto = (stripNum(self:Name()) == autoName(self.frame))
 	self.frame = f
 	pcall(function() self.slider:SetValue(f) end)
 	pcall(function() self.frameBox:SetValue(f) end)
 	-- a name you haven't changed follows the frame
-	if wasAuto then pcall(function() self.nameBox:SetValue(autoName(f)) end) end
+	if wasAuto then self:ShowName(autoName(f)) end
 	pcall(function() self.moho:SetCurFrame(f) end)
 	pcall(function() self.moho:UpdateUI() end)
 	pcall(function() MOHO.Redraw() end)
@@ -331,18 +335,22 @@ function Dlg:HandleMessage(msg)
 		self:GoTo(v)
 	elseif msg == MSG_PROJ then
 		self.folder = ""
+		self:ShowName(self:Name())
 	elseif msg == MSG_CHOOSE then
 		local picked = nil
 		pcall(function() picked = LM.GUI.SaveFile("Pick the folder for your PNGs (type any name: only the folder is used)") end)
 		if picked and picked ~= "" then self.folder = dirOf(picked) end
+		self:ShowName(self:Name())
 	elseif msg == MSG_OPT then
 		for i, o in ipairs(T.OPTS) do pcall(function() self.opt[o.key] = self.boxes[i]:Value() end) end
 	elseif msg == MSG_AUTO then
 		pcall(function() self.autonum = self.autoBox:Value() end)
 		if self.autonum then self.overwrite = false end
+		self:ShowName(self.autonum and self:Name() or stripNum(self:Name()))
 	elseif msg == MSG_OVER then
 		pcall(function() self.overwrite = self.overBox:Value() end)
 		if self.overwrite then self.autonum = false end
+		pcall(function() self.nameBox:SetValue(stripNum(self:Name())) end)
 	elseif msg == MSG_RESET then
 		for _, o in ipairs(T.OPTS) do self.opt[o.key] = o.def end
 	end
@@ -382,7 +390,8 @@ function T:Run(moho)
 	local r = d.result
 	-- keep your choices for next time; a name you typed is kept, the automatic one isn't
 	self.folder = r.customFolder or ""
-	self.name = (r.name ~= autoName(r.frame)) and r.name or ""
+	local base = r.autonum and stripNum(r.name) or r.name   -- 4.2: remember the name without its number
+	self.name = (base ~= autoName(r.frame)) and base or ""
 	for k, v in pairs(r.opt) do self.opt[k] = v end
 	self.autonum, self.overwrite = r.autonum, r.overwrite
 
@@ -435,11 +444,16 @@ function T:Run(moho)
 		if exists(out) then
 			written = out
 		else
-			-- Moho may have added a frame number to the name: look for it
-			local p = io.popen('dir /b /o-d "' .. out:gsub("%.png$", "") .. '*.png" 2>nul')
+			-- Moho's renderer adds the frame number (name_00055.png): find that file and give it
+			-- the name shown in the window, so Autonumber's _1, _2 ... keep counting
+			-- (3.9, Doug 27 Nov: three renders in a row kept replacing one file)
+			local p = io.popen('dir /b /o-d "' .. out:gsub("%.png$", "") .. '_?????.png" 2>nul')
 			if p then
 				local found = p:read("*l"); p:close()
-				if found and found ~= "" then written = r.folder .. "\\" .. found end
+				if found and found ~= "" then
+					local got = r.folder .. "\\" .. found
+					if os.rename(got, out) then written = out else written = got end
+				end
 			end
 		end
 	end
