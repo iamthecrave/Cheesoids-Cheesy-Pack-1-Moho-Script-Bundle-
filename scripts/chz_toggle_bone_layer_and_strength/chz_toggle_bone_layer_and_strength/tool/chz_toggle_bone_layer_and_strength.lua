@@ -26,6 +26,12 @@ local function say(line, detail)
 	LM.GUI.Alert(LM.GUI.ALERT_INFO, line, detail, nil, "OK", nil, nil)
 end
 
+-- a floating panel has to ask Moho to redraw the canvas; a Tools-panel button doesn't
+local function refresh(moho)
+	moho:UpdateUI()
+	MOHO.Redraw()
+end
+
 -- --------------------------------------------------------------- bone layer and back
 local back = {}         -- the layer to return to: uuid, ref, name (this session only)
 
@@ -64,7 +70,7 @@ end
 local function goTo(moho, layer)
 	moho:SetSelLayer(layer)
 	pcall(function() moho:ShowLayerInLayersPalette(layer) end)
-	moho:UpdateUI()
+	refresh(moho)
 end
 
 local function toggleLayer(moho)
@@ -123,10 +129,22 @@ local function toggleStrength(moho)
 		end
 	end
 
-	for _, bone in ipairs(bones) do bone.fStrength = allZero and DEFAULT_STRENGTH or 0 end
+	local strength = allZero and DEFAULT_STRENGTH or 0
+	for _, bone in ipairs(bones) do bone.fStrength = strength end
 	boneLayer:UpdateCurFrame()
 	moho.document:SetDirty()
-	moho:UpdateUI()
+	refresh(moho)
+
+	-- ask Moho again, so a change that didn't take is never silent
+	skel = skeletonOf(moho)
+	local kept = 0
+	for i = 0, skel:CountBones() - 1 do
+		local bone = skel:Bone(i)
+		if (bone.fSelected or not anySelected) and math.abs(bone.fStrength - strength) < 1e-6 then kept = kept + 1 end
+	end
+	if kept < #bones then
+		say("Moho didn't keep the new bone strength.", string.format("%d of %d bones changed.", kept, #bones))
+	end
 end
 
 -- --------------------------------------------------------------- the floating panel
