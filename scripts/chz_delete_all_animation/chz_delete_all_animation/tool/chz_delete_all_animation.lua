@@ -5,16 +5,17 @@
 -- frame 0, whole document. If this Moho doesn't offer that call to scripts,
 -- falls back to deleting the keys itself (every layer, bone, point, effect,
 -- switch, camera; frame 0 kept; actions not touched).
--- Asks first: type WIPE to confirm (v1.2). Save before using.
+-- Asks first: type YARP to confirm (v1.4; was WIPE). Save before using.
 -- Cheesoid (Doug Craven using Anthropic Claude), 2026
 -- v1.3 (27 Nov 2026): renamed to Cheesoid naming (chz_ / CHZ_).
+-- v1.4 (3 Dec 2026): confirm word is now YARP (Doug).
 -- **************************************************
 
 ScriptName = "CHZ_DeleteAllAnimation"
 CHZ_DeleteAllAnimation = {}
 local T = CHZ_DeleteAllAnimation
 function T:Name()        return "CHZ Delete All Animation (AI)" end
-function T:Version()     return "1.3" end
+function T:Version()     return "1.4" end
 function T:UILabel()     return "Delete All Animation (AI)" end
 function T:Creator()     return "Cheesoid (Doug Craven using Anthropic Claude)" end
 function T:Description() return "Delete every keyframe after frame 0 in every layer and the camera (main timeline only)" end
@@ -23,7 +24,7 @@ function T:IsRelevant(moho) return true end
 function T:IsEnabled(moho) return moho.document ~= nil end
 
 -- confirmation dialog: type the word to go ahead
-local CONFIRM_WORD = "WIPE"
+local CONFIRM_WORD = "YARP"
 local ConfirmDialog = {}
 function ConfirmDialog:new()
 	local d = LM.GUI.SimpleDialog("Delete All Animation", ConfirmDialog)

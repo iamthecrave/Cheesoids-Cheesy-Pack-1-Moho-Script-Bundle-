@@ -20,6 +20,8 @@
 --       (project folder or your own), Name kept between renders with _1, _2 ...
 -- v3.1 (27 Nov 2026): renders with Moho's own moho:FileRender instead of the command-line
 --       renderer: no saving your file first, no black window, no looking for Moho.exe.
+-- v4.3 (24 Dec 2026): files, script object and settings renamed to match the name
+--       (were chz_render_frame_png / CHZ_RenderFramePNG). Settings from before carry over.
 -- v4.2 (27 Nov 2026): Autonumber shows the numbered name in the Name box (Doug).
 -- v4.1 (27 Nov 2026): renamed Preview Frame Plus (Doug): Moho's Preview of one frame, saved as a PNG,
 --       with frame picking, folder, remembered name and autonumbering. File names unchanged.
@@ -42,11 +44,11 @@
 --       command-line renderer, which is the only way a script can pass these.
 -- **************************************************
 
-ScriptName = "CHZ_RenderFramePNG"
-CHZ_RenderFramePNG = {}
-local T = CHZ_RenderFramePNG
+ScriptName = "CHZ_PreviewFramePlus"
+CHZ_PreviewFramePlus = {}
+local T = CHZ_PreviewFramePlus
 function T:Name()        return "CHZ Preview Frame Plus (AI)" end
-function T:Version()     return "4.2" end
+function T:Version()     return "4.3" end
 function T:UILabel()     return "Preview Frame Plus (AI) v" .. T:Version() end
 function T:Creator()     return "Cheesoid (Doug Craven using Anthropic Claude)" end
 function T:Description() return "Render one frame as a PNG" end
@@ -77,25 +79,27 @@ for _, o in ipairs(T.OPTS) do T.opt[o.key] = o.def end
 local function exists(p) if p == nil or p == "" then return false end local f = io.open(p, "rb"); if f then f:close(); return true end; return false end
 local function dirOf(p) return (p or ""):match("^(.*)[\\/]") or "" end
 
+-- settings saved before the 4.3 rename are the starting values, so nothing you set is lost
+local OLD = "CHZ_RenderFramePNG."
 function T:LoadPrefs(prefs)
-	pcall(function() self.folder = prefs:GetString("CHZ_RenderFramePNG.folder", "") end)
-	pcall(function() self.name = prefs:GetString("CHZ_RenderFramePNG.name", "") end)
-	pcall(function() self.exe = prefs:GetString("CHZ_RenderFramePNG.exe", "") end)
-	pcall(function() self.autonum = prefs:GetBool("CHZ_RenderFramePNG.autonum", true) end)
-	pcall(function() self.overwrite = prefs:GetBool("CHZ_RenderFramePNG.overwrite", false) end)
+	pcall(function() self.folder = prefs:GetString("CHZ_PreviewFramePlus.folder", prefs:GetString(OLD .. "folder", "")) end)
+	pcall(function() self.name = prefs:GetString("CHZ_PreviewFramePlus.name", prefs:GetString(OLD .. "name", "")) end)
+	pcall(function() self.exe = prefs:GetString("CHZ_PreviewFramePlus.exe", prefs:GetString(OLD .. "exe", "")) end)
+	pcall(function() self.autonum = prefs:GetBool("CHZ_PreviewFramePlus.autonum", prefs:GetBool(OLD .. "autonum", true)) end)
+	pcall(function() self.overwrite = prefs:GetBool("CHZ_PreviewFramePlus.overwrite", prefs:GetBool(OLD .. "overwrite", false)) end)
 	if self.autonum and self.overwrite then self.overwrite = false end
 	for _, o in ipairs(self.OPTS) do
-		pcall(function() self.opt[o.key] = prefs:GetBool("CHZ_RenderFramePNG." .. o.key, o.def) end)
+		pcall(function() self.opt[o.key] = prefs:GetBool("CHZ_PreviewFramePlus." .. o.key, prefs:GetBool(OLD .. o.key, o.def)) end)
 	end
 end
 function T:SavePrefs(prefs)
-	pcall(function() prefs:SetString("CHZ_RenderFramePNG.folder", self.folder or "") end)
-	pcall(function() prefs:SetString("CHZ_RenderFramePNG.name", self.name or "") end)
-	pcall(function() prefs:SetString("CHZ_RenderFramePNG.exe", self.exe or "") end)
-	pcall(function() prefs:SetBool("CHZ_RenderFramePNG.autonum", self.autonum and true or false) end)
-	pcall(function() prefs:SetBool("CHZ_RenderFramePNG.overwrite", self.overwrite and true or false) end)
+	pcall(function() prefs:SetString("CHZ_PreviewFramePlus.folder", self.folder or "") end)
+	pcall(function() prefs:SetString("CHZ_PreviewFramePlus.name", self.name or "") end)
+	pcall(function() prefs:SetString("CHZ_PreviewFramePlus.exe", self.exe or "") end)
+	pcall(function() prefs:SetBool("CHZ_PreviewFramePlus.autonum", self.autonum and true or false) end)
+	pcall(function() prefs:SetBool("CHZ_PreviewFramePlus.overwrite", self.overwrite and true or false) end)
 	for _, o in ipairs(self.OPTS) do
-		pcall(function() prefs:SetBool("CHZ_RenderFramePNG." .. o.key, self.opt[o.key] and true or false) end)
+		pcall(function() prefs:SetBool("CHZ_PreviewFramePlus." .. o.key, self.opt[o.key] and true or false) end)
 	end
 end
 
@@ -208,7 +212,7 @@ function Dlg:new(moho, lo, hi)
 		l:PushH(LM.GUI.ALIGN_CENTER)
 			l:PushV(LM.GUI.ALIGN_CENTER)
 				l:AddPadding(10)
-				pcall(function() l:AddChild(LM.GUI.ImageButton("ScriptResources/chz_render_frame_png/rocket", "", false, 0, false), LM.GUI.ALIGN_CENTER) end)
+				pcall(function() l:AddChild(LM.GUI.ImageButton("ScriptResources/chz_preview_frame_plus/rocket", "", false, 0, false), LM.GUI.ALIGN_CENTER) end)
 			l:Pop()
 			l:AddPadding(24)
 			l:AddChild(LM.GUI.StaticText("Frame:"), LM.GUI.ALIGN_CENTER)

@@ -3,6 +3,7 @@
 -- Pick the eye tool: the bar at the top shows picture buttons (hover for a tooltip):
 --   Shapes / Points / Bones:  plain picture = reveal all,  red slash = hide selected
 --   Shy bones (dashed bone):  hides your shy bones, or shows them again
+--   Isolate bones:  hides every bone except the selected ones ("Reveal all bones" undoes it)
 -- and a "Show floating tools" box. Ticked, the same buttons also open in a small
 -- floating panel that stays on screen when you switch to another tool (the top bar
 -- changes with every tool; the panel doesn't). Close the panel with its X.
@@ -13,6 +14,7 @@
 -- v1.1 (27 Nov 2026): seven separate buttons, Cheesoid naming.
 -- v2.0 (27 Nov 2026): one tool instead of seven buttons (Doug): picture buttons with
 --       tooltips in the tool's bar, and a floating panel with the same buttons.
+-- v2.1 (24 Dec 2026): Isolate bones button (replaces the separate Isolate Bone script).
 -- **************************************************
 
 ScriptName = "CHZ_HideReveal"
@@ -20,7 +22,7 @@ ScriptName = "CHZ_HideReveal"
 CHZ_HideReveal = {}
 local T = CHZ_HideReveal
 function T:Name()        return "CHZ Hide & Reveal (AI)" end
-function T:Version()     return "2.0" end
+function T:Version()     return "2.1" end
 function T:UILabel()     return "Hide & Reveal (AI) v" .. T:Version() end
 function T:Creator()     return "Cheesoid (Doug Craven using Anthropic Claude)" end
 function T:Description() return "Hide or reveal shapes, points and bones (buttons in the top bar)" end
@@ -33,7 +35,7 @@ T.panelShown = false   -- opened once this session already
 function T:LoadPrefs(prefs) pcall(function() self.floating = prefs:GetBool("CHZ_HideReveal.floating", false) end) end
 function T:SavePrefs(prefs) pcall(function() prefs:SetBool("CHZ_HideReveal.floating", self.floating and true or false) end) end
 
--- --------------------------------------------------------------- the seven jobs
+-- --------------------------------------------------------------- the eight jobs
 -- each returns a short line for the panel's status
 
 local function skelAndLayer(moho)
@@ -130,6 +132,22 @@ JOBS.showBones = function(moho)
 	return "All bones shown (shy bones unchanged)."
 end
 
+-- Shy bones are left as they are, so "Reveal all bones" always undoes this exactly.
+JOBS.isolateBones = function(moho)
+	local sk, bl = skelAndLayer(moho)
+	if sk == nil then return "Pick a bone layer (or a layer inside one)." end
+	local selected = 0
+	for i = 0, sk:CountBones() - 1 do if sk:Bone(i).fSelected then selected = selected + 1 end end
+	if selected == 0 then return "Select the bones to keep first." end   -- never hide everything
+	pcall(function() moho.document:PrepUndo(bl) end)
+	for i = 0, sk:CountBones() - 1 do
+		local b = sk:Bone(i)
+		if not b.fSelected and not b.fShy then b.fHidden = true end
+	end
+	done(moho)
+	return "Showing " .. plural(selected, "bone") .. " only."
+end
+
 JOBS.shy = function(moho)
 	local sk, bl = skelAndLayer(moho)
 	if sk == nil then return "Pick a bone layer (or a layer inside one)." end
@@ -150,7 +168,7 @@ end
 
 -- --------------------------------------------------------------- buttons
 local MSG = MOHO.MSG_BASE
-local ORDER = { "showShapes", "hideShapes", "showPoints", "hidePoints", "showBones", "hideBones", "shy" }
+local ORDER = { "showShapes", "hideShapes", "showPoints", "hidePoints", "showBones", "hideBones", "shy", "isolateBones" }
 local MSG_FLOAT = MSG + 20
 local RES = "ScriptResources/chz_hide_reveal/"
 local BUTTONS = {   -- picture, tooltip, message
@@ -161,6 +179,7 @@ local BUTTONS = {   -- picture, tooltip, message
 	{ "show_bones",  "Reveal all bones",        MSG + 5 },
 	{ "hide_bones",  "Hide selected bones",     MSG + 6 },
 	{ "show_shy",    "Shy bones: hide / show",  MSG + 7 },
+	{ "isolate_bones", "Isolate selected bones", MSG + 8 },
 }
 
 local function pictureButton(l, i)
@@ -176,7 +195,7 @@ local function runJob(moho, msg)
 end
 
 -- --------------------------------------------------------------- the floating panel
--- pictures only, two per row (reveal, hide), shy bones on its own row
+-- pictures only, two per row (reveal, hide), then shy bones and isolate
 local Panel = {}
 function Panel:new()
 	local d = LM.GUI.SimpleDialog("H & R", Panel)   -- short title keeps the window narrow
@@ -192,6 +211,7 @@ function Panel:new()
 		end
 		l:PushH(LM.GUI.ALIGN_LEFT)
 			pictureButton(l, 7)
+			pictureButton(l, 8)
 		l:Pop()
 	l:Pop()
 	l:Pop()
@@ -228,6 +248,7 @@ function T:DoLayout(moho, layout)
 		if i % 2 == 0 then layout:AddPadding(10) end
 	end
 	pictureButton(layout, 7)
+	pictureButton(layout, 8)
 	layout:AddPadding(16)
 	self.floatBox = LM.GUI.CheckBox("Show floating tools", MSG_FLOAT)
 	layout:AddChild(self.floatBox, LM.GUI.ALIGN_CENTER)

@@ -32,6 +32,5 @@ PolyForm Noncommercial 1.0.0: use it, change it or share it for any noncommercia
 
 - **[Moho Flipbook](https://github.com/iamthecrave/Moho-Flipbook)**: save almost any keyable trait to a pose with one click, and reuse it anywhere.
 - **[Moho Power Launcher](https://github.com/iamthecrave/Moho-Power-Launcher)**: start Moho with only the scripts you want.
-- **[Moho Point Studio](https://github.com/iamthecrave/Moho-Point-Studio-)**: split, add and reduce curve points from one tool.
 
 All free for noncommercial use.
