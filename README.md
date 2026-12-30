@@ -31,7 +31,7 @@ Juggling lots of scripts? **[Moho Power Launcher](https://github.com/iamthecrave
 
 | Tool | What it does | Zip |
 |---|---|---|
-| **Add Simple Keyframe** 1.1 | Keys position, scale and rotation of the selected layers at the current frame. | `chz_add_simple_keyframe_1.1.zip` |
+| **Add Simple Keyframe** 1.2 | Keys the selected layers at the current frame: position, scale and rotation, plus the points of vector layers and the bones of bone layers. | `chz_add_simple_keyframe_1.2.zip` |
 | **Delete Keys at Playhead** 1.2 | Deletes every keyframe at the current frame on the selected layers. | `chz_delete_keys_at_playhead_1.2.zip` |
 | **Delete All Animation** 1.4 | Deletes every keyframe after frame 0 in the whole document, camera included. | `chz_delete_all_animation_1.4.zip` |
 

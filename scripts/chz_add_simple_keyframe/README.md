@@ -1,15 +1,18 @@
 # Add Simple Keyframe (AI)
 
-Version 1.1. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthropic Claude).
+Version 1.2. A Moho Pro Tools-panel button by Cheesoid (Doug Craven using Anthropic Claude).
 
 > ⚠️ **AI-written code.** Doug Craven designed and tests it; every line of code was written by Claude (AI), Anthropic. Back up your .moho files before using it on real work.
 
 ## What it does
 
-Keys position, scale and rotation of the selected layers at the current frame.
+Adds keys at the current frame for the selected layers: position, scale and rotation, plus the points of vector layers and the bones of bone layers.
 
 ## Good to know
 
+- On the current layer it keys the selected points or bones, or all of them if none are selected. Other selected layers get all of theirs.
+- Nothing moves on that frame, but a key in the middle of a move can change the easing around it.
+- Motion from smart bones or bone dynamics isn't baked in.
 - Layers shifted in time are keyed at their own frame.
 - One Undo for everything.
 
