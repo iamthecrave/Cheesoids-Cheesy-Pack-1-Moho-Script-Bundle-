@@ -6,8 +6,7 @@
 --             Strength only affects art bound by region / flexi binding.
 -- Merges Bone Layer Toggle 1.0 and Toggle Bone Strength 1.1. It doesn't need either of them.
 -- Cheesoid (Doug Craven using Anthropic Claude), 2026
--- v1.0 (30 Dec 2026): first release. Undo for STRENGTH now covers the whole document, so
---       it also works when the current layer is inside the rig rather than the bone layer.
+-- v1.0 (30 Dec 2026): first release.
 -- **************************************************
 
 ScriptName = "CHZ_ToggleBoneLayerAndStrength"
@@ -92,14 +91,25 @@ end
 -- --------------------------------------------------------------- bone strength
 local DEFAULT_STRENGTH = 1.0
 
-local function toggleStrength(moho)
+local function skeletonOf(moho)
 	local skel = moho:Skeleton()
 	if skel == nil and moho.ParentSkeleton then skel = moho:ParentSkeleton() end
+	return skel
+end
+
+local function toggleStrength(moho)
+	local skel = skeletonOf(moho)
 	if skel == nil or skel:CountBones() == 0 then
 		say("Select a bone layer, or a layer inside one, first.")
 		return
 	end
 
+	-- the undo step covers the layer that holds the bones, which may not be the current one
+	local boneLayer = moho.layer:IsBoneType() and moho.layer or boneLayerAbove(moho.layer) or moho.layer
+	moho.document:PrepUndo(boneLayer)
+
+	-- read the bones after PrepUndo, never before: ones read earlier may no longer be the live ones
+	skel = skeletonOf(moho)
 	local anySelected = false
 	for i = 0, skel:CountBones() - 1 do
 		if skel:Bone(i).fSelected then anySelected = true end
@@ -113,10 +123,8 @@ local function toggleStrength(moho)
 		end
 	end
 
-	moho.document:PrepUndo(nil)         -- nil = whole document: the bones may be on another layer
 	for _, bone in ipairs(bones) do bone.fStrength = allZero and DEFAULT_STRENGTH or 0 end
-	local boneLayer = moho.layer:IsBoneType() and moho.layer or boneLayerAbove(moho.layer)
-	pcall(function() (boneLayer or moho.layer):UpdateCurFrame() end)
+	boneLayer:UpdateCurFrame()
 	moho.document:SetDirty()
 	moho:UpdateUI()
 end
