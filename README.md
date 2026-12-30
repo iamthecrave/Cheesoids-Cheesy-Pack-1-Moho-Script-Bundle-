@@ -40,7 +40,7 @@ Juggling lots of scripts? **[Moho Power Launcher](https://github.com/iamthecrave
 | Tool | What it does | Zip |
 |---|---|---|
 | **Make Bone Layer** 1.1 | Puts the selected layers inside a new bone layer in one click. | `chz_make_bone_layer_1.1.zip` |
-| **Toggle Bone Layer and Strength** 1.0 | A floating panel with two buttons: jump to the bone layer and back, and switch bone strength between 0 and 1. | `chz_toggle_bone_layer_and_strength_1.0.zip` |
+| **Bone Toggles** 1.1 | A floating panel of bone buttons: bone layer and back, strength 0 or 1, make bones shy, show or hide shy bones, and isolate the selected bones. | `chz_bone_toggles_1.1.zip` |
 | **Centre Layer Origin** 1.2 | Moves a layer's origin to the centre of its artwork or of the selected points. | `chz_centre_layer_origin_1.2.zip` |
 
 ### Render
