@@ -23,7 +23,7 @@ Made for Moho Pro 14.5 on Windows. Other versions and Mac are untested.
 
 ## Licence
 
-PolyForm Noncommercial 1.0.0: use it, change it or share it for any noncommercial purpose. Selling it, or using it in a paid product or service, is not allowed. See LICENSE.
+PolyForm Noncommercial 1.0.0: use it, change it or share it for any noncommercial purpose. You may also use it to make animation you are paid for, including client and studio work. Selling it, or including it in a paid product or service, is not allowed. See LICENSE and ADDITIONAL-PERMISSION.md.
 
 
 ---

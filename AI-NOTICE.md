@@ -21,4 +21,4 @@ The README was written by Claude and edited by Doug.
 
 ## Licence
 
-PolyForm Noncommercial 1.0.0: use it, change it or share it for any noncommercial purpose. Selling it, or using it in a paid product or service, is not allowed. See [LICENSE](LICENSE).
+PolyForm Noncommercial 1.0.0: use it, change it or share it for any noncommercial purpose. You may also use it to make animation you are paid for. Selling it, or including it in a paid product or service, is not allowed. See [LICENSE](LICENSE) and [ADDITIONAL-PERMISSION.md](ADDITIONAL-PERMISSION.md).

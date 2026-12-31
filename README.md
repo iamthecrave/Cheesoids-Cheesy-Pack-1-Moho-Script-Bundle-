@@ -63,7 +63,7 @@ Juggling lots of scripts? **[Moho Power Launcher](https://github.com/iamthecrave
 
 ## Licence
 
-PolyForm Noncommercial 1.0.0: use, change or share these tools for any noncommercial purpose. Selling them, or incorporating  them in a paid product or service, is not allowed. Of course you can use them for paid animation. See LICENSE.
+PolyForm Noncommercial 1.0.0: use, change or share these tools for any noncommercial purpose. Of course you can also use them to make animation you are paid for, including client and studio work. Selling them, or including them in a paid product or service, is not allowed. See LICENSE and ADDITIONAL-PERMISSION.md.
 
 
 ---
